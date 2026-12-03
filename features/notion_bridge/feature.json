@@ -1,7 +1,7 @@
 {
   "id": "notion_bridge",
   "name": "Notion 笔记监听对话桥接",
-  "description": "实时监听 Notion「监听与对话」页面（1.5 秒轮询，实时云同步），结尾输入 == 即可与 Antigravity 对话并自动写回；支持 /list==、/use==、/new== 指令。",
+  "description": "支持 Notion 官方 API 纯后台模式（点 ⚙ 填入 NOTION_TOKEN，免开窗口、不抢焦点、手机秒同步）；未填 Token 时自动回退桌面 UIA 模式。",
   "category": "AI 联动",
   "icon": "terminal",
   "type": "service",
@@ -11,6 +11,20 @@
     "run": "run.bat"
   },
   "params": [
+    {
+      "key": "NOTION_TOKEN",
+      "label": "Notion Integration Token（填入即启用纯后台 API 模式）",
+      "type": "text",
+      "default": "",
+      "placeholder": "ntn_*** 或 secret_***（仅保存于本机 data/state.json）"
+    },
+    {
+      "key": "NOTION_PAGE_ID",
+      "label": "Notion 页面链接或 ID（可选，留空自动搜索）",
+      "type": "text",
+      "default": "",
+      "placeholder": "留空自动按页面标题搜索"
+    },
     {
       "key": "NOTE_TITLE",
       "label": "监听的 Notion 页面标题",
