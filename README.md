@@ -87,6 +87,8 @@
 - **Telegram 机器人** (`service`)：启停 Antigravity Telegram 机器人守护进程（watchdog），实时查看日志。
 - **ima 监听模式** (`toggle`)：以无障碍监听模式（`--force-renderer-accessibility`）启动/关闭 `ima.copilot`，自动检测进程状态。
 - **ima 笔记监听对话桥接** (`service`)：启停 ima 笔记监听与 Antigravity 双向对话服务（支持自动重启）。
+- **Notion 监听模式** (`toggle`)：以无障碍监听模式（`--force-renderer-accessibility`）启动/关闭 Notion 桌面端，自动检测进程状态。
+- **Notion 笔记监听对话桥接** (`service`)：1.5 秒实时轮询 Notion「监听与对话」页面，结尾输入 `==` 即可与 Antigravity 双向对话。
 
 ### 系统与网络工具
 - **Windows 深色模式** (`toggle`)：一键切换 Windows 深浅色主题，启动时自动检测当前状态。

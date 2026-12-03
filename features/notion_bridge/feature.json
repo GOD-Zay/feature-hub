@@ -1,0 +1,28 @@
+{
+  "id": "notion_bridge",
+  "name": "Notion 笔记监听对话桥接",
+  "description": "实时监听 Notion「监听与对话」页面（1.5 秒轮询，实时云同步），结尾输入 == 即可与 Antigravity 对话并自动写回；支持 /list==、/use==、/new== 指令。",
+  "category": "AI 联动",
+  "icon": "terminal",
+  "type": "service",
+  "admin": false,
+  "order": 6,
+  "scripts": {
+    "run": "run.bat"
+  },
+  "params": [
+    {
+      "key": "NOTE_TITLE",
+      "label": "监听的 Notion 页面标题",
+      "type": "text",
+      "default": "监听与对话"
+    },
+    {
+      "key": "BRIDGE_DIR",
+      "label": "桥接项目目录（留空使用默认目录）",
+      "type": "text",
+      "default": "",
+      "placeholder": "默认 %USERPROFILE%\\.gemini\\antigravity\\scratch\\notion-antigravity-bridge"
+    }
+  ]
+}

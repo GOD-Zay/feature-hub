@@ -1,0 +1,24 @@
+{
+  "id": "notion_listen_mode",
+  "name": "Notion 监听模式",
+  "description": "以无障碍监听模式（--force-renderer-accessibility）启动或关闭 Notion 桌面端，供实时笔记对话桥接读取；若已在后台运行会自动重启并启用监听。",
+  "category": "AI 联动",
+  "icon": "cpu",
+  "type": "toggle",
+  "admin": false,
+  "order": 5,
+  "scripts": {
+    "on": "on.ps1",
+    "off": "off.ps1",
+    "status": "status.ps1"
+  },
+  "params": [
+    {
+      "key": "NOTION_EXE",
+      "label": "Notion 程序路径（留空自动定位）",
+      "type": "text",
+      "default": "",
+      "placeholder": "默认 %LOCALAPPDATA%\\Programs\\Notion\\Notion.exe"
+    }
+  ]
+}
