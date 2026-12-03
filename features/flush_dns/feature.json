@@ -5,7 +5,7 @@
   "category": "网络工具",
   "icon": "globe",
   "type": "action",
-  "admin": false,
+  "admin": true,
   "order": 30,
   "scripts": {
     "run": "run.bat"
