@@ -1,0 +1,24 @@
+{
+  "id": "ima_listen_mode",
+  "name": "ima 监听模式",
+  "description": "以无障碍监听模式（--force-renderer-accessibility）启动或关闭 ima.copilot，供笔记监听桥接程序读取；自动检测运行状态。",
+  "category": "AI 联动",
+  "icon": "cpu",
+  "type": "toggle",
+  "admin": false,
+  "order": 3,
+  "scripts": {
+    "on": "on.ps1",
+    "off": "off.ps1",
+    "status": "status.ps1"
+  },
+  "params": [
+    {
+      "key": "IMA_EXE",
+      "label": "ima.copilot 程序路径",
+      "type": "text",
+      "default": "D:\\Program Files\\ima.copilot\\ima.copilot.exe",
+      "placeholder": "填写 ima.copilot.exe 的完整路径"
+    }
+  ]
+}

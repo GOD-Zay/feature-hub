@@ -1,0 +1,30 @@
+{
+  "id": "antigravity_remote",
+  "name": "Antigravity 远程模式",
+  "description": "以远程调试模式（CDP 端口 9333）启动 Antigravity，供 Telegram 机器人与 ima 桥接程序连接；自动检测 9333 端口状态。",
+  "category": "AI 联动",
+  "icon": "zap",
+  "type": "toggle",
+  "admin": false,
+  "order": 1,
+  "scripts": {
+    "on": "on.ps1",
+    "off": "off.ps1",
+    "status": "status.ps1"
+  },
+  "params": [
+    {
+      "key": "ANTIGRAVITY_EXE",
+      "label": "Antigravity 程序路径（留空自动定位）",
+      "type": "text",
+      "default": "",
+      "placeholder": "默认使用 %LOCALAPPDATA%\\Programs\\antigravity\\Antigravity.exe"
+    },
+    {
+      "key": "CDP_PORT",
+      "label": "远程调试端口",
+      "type": "number",
+      "default": "9333"
+    }
+  ]
+}

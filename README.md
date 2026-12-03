@@ -80,8 +80,15 @@
 - `.ps1`：`$env:MY_VAR`
 - `.py`：`os.environ["MY_VAR"]`
 
-## 内置示例功能
+## 内置功能
 
+### AI 联动
+- **Antigravity 远程模式** (`toggle`)：以远程调试模式（CDP 9333）启动/关闭 Antigravity，自动检测端口状态。
+- **Telegram 机器人** (`service`)：启停 Antigravity Telegram 机器人守护进程（watchdog），实时查看日志。
+- **ima 监听模式** (`toggle`)：以无障碍监听模式（`--force-renderer-accessibility`）启动/关闭 `ima.copilot`，自动检测进程状态。
+- **ima 笔记监听对话桥接** (`service`)：启停 ima 笔记监听与 Antigravity 双向对话服务（支持自动重启）。
+
+### 系统与网络工具
 - **Windows 深色模式** (`toggle`)：一键切换 Windows 深浅色主题，启动时自动检测当前状态。
 - **防息屏保活助手** (`service`)：后台保持屏幕与系统唤醒，关闭后立即恢复默认策略。
 - **刷新 DNS 缓存** (`action`)：一键执行 `ipconfig /flushdns`。

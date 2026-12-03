@@ -1,0 +1,22 @@
+{
+  "id": "ima_bridge",
+  "name": "ima 笔记监听对话桥接",
+  "description": "开启 ima 笔记监听 <-> Antigravity 双向对话服务（异常退出后自动重启），关闭开关即可立即停止监听。",
+  "category": "AI 联动",
+  "icon": "terminal",
+  "type": "service",
+  "admin": false,
+  "order": 4,
+  "scripts": {
+    "run": "run.bat"
+  },
+  "params": [
+    {
+      "key": "BRIDGE_DIR",
+      "label": "桥接项目目录（留空使用默认目录）",
+      "type": "text",
+      "default": "",
+      "placeholder": "默认 %USERPROFILE%\\.gemini\\antigravity\\scratch\\ima-antigravity-bridge"
+    }
+  ]
+}

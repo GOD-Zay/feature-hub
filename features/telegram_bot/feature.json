@@ -1,0 +1,22 @@
+{
+  "id": "telegram_bot",
+  "name": "Telegram 机器人",
+  "description": "启动或停止 Antigravity Telegram 机器人守护进程（watchdog），支持实时查看机器人运行日志。",
+  "category": "AI 联动",
+  "icon": "globe",
+  "type": "service",
+  "admin": false,
+  "order": 2,
+  "scripts": {
+    "run": "run.bat"
+  },
+  "params": [
+    {
+      "key": "BOT_DIR",
+      "label": "机器人项目目录（留空使用默认目录）",
+      "type": "text",
+      "default": "",
+      "placeholder": "默认 %USERPROFILE%\\.gemini\\antigravity\\scratch\\antigravity-telegram-suite"
+    }
+  ]
+}
