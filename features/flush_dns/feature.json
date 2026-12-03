@@ -1,0 +1,13 @@
+{
+  "id": "flush_dns",
+  "name": "刷新 DNS 缓存",
+  "description": "一键清理本地 DNS 解析缓存，常用于解决网页打不开、修改 hosts 后不生效等问题。",
+  "category": "网络工具",
+  "icon": "globe",
+  "type": "action",
+  "admin": false,
+  "order": 30,
+  "scripts": {
+    "run": "run.bat"
+  }
+}

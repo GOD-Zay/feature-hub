@@ -1,0 +1,13 @@
+{
+  "id": "clean_temp",
+  "name": "清理用户临时文件",
+  "description": "安全清理当前用户的 %TEMP% 缓存目录，自动跳过正在被程序占用的文件。",
+  "category": "清理优化",
+  "icon": "trash",
+  "type": "action",
+  "admin": false,
+  "order": 40,
+  "scripts": {
+    "run": "run.ps1"
+  }
+}

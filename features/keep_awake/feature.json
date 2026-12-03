@@ -1,0 +1,13 @@
+{
+  "id": "keep_awake",
+  "name": "防息屏保活助手",
+  "description": "开启后在后台保持系统唤醒不自动锁屏/休眠，适合挂机下载或演示；关闭后立即恢复系统默认策略。",
+  "category": "系统工具",
+  "icon": "cpu",
+  "type": "service",
+  "admin": false,
+  "order": 20,
+  "scripts": {
+    "run": "keep_awake.py"
+  }
+}

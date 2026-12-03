@@ -1,0 +1,24 @@
+# Virtual environment & Python cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local runtime state & logs
+data/state.json
+data/*.tmp
+*.log
+
+# Secrets & environment files
+.env
+.env.*
+secrets.json
+*.pem
+*.key
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

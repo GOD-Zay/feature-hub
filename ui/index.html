@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FeatureHub · 个人功能库</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">FeatureHub</div>
+          <div class="brand-sub">个人自动化功能库</div>
+        </div>
+      </div>
+
+      <nav class="nav-section">
+        <div class="nav-label">视图</div>
+        <button class="nav-item active" data-view="all">
+          <span class="nav-icon">◈</span>
+          <span class="nav-name">全部功能</span>
+          <span class="nav-count" id="count-all">0</span>
+        </button>
+        <button class="nav-item" data-view="active">
+          <span class="nav-icon">●</span>
+          <span class="nav-name">已开启 / 运行中</span>
+          <span class="nav-count" id="count-active">0</span>
+        </button>
+        <button class="nav-item" data-view="favorites">
+          <span class="nav-icon">★</span>
+          <span class="nav-name">常用收藏</span>
+          <span class="nav-count" id="count-favorites">0</span>
+        </button>
+      </nav>
+
+      <nav class="nav-section nav-categories">
+        <div class="nav-label">分类</div>
+        <div id="category-list"></div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-btn" id="btn-open-dir" title="在资源管理器中打开 features 目录">
+          <span>📂</span> 打开功能目录
+        </button>
+        <button class="sidebar-btn" id="btn-reload" title="热加载新添加的功能（无需重启）">
+          <span>↻</span> 刷新功能库
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input id="search-input" type="text" placeholder="搜索功能名称、描述或分类... (Ctrl+K)" autocomplete="off" />
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-primary" id="btn-open-import">
+            <span>＋</span> 导入 .bat
+          </button>
+          <button class="btn btn-ghost icon-only" id="btn-toggle-logs" title="展开/收起实时日志">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
+            </svg>
+          </button>
+          <button class="btn btn-ghost icon-only" id="btn-toggle-theme" title="切换深色/浅色主题">
+            <span id="theme-icon">☀</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Grid -->
+      <section class="content-scroll">
+        <div class="section-header">
+          <div>
+            <h1 id="view-title">全部功能</h1>
+            <p class="section-subtitle" id="view-subtitle">集中管理你的所有批处理与自动化工具，随时开关</p>
+          </div>
+          <div class="status-pills" id="status-pills"></div>
+        </div>
+
+        <div class="cards-grid" id="cards-grid"></div>
+
+        <div class="empty-state hidden" id="empty-state">
+          <div class="empty-icon">📦</div>
+          <div class="empty-title">暂无匹配的功能</div>
+          <div class="empty-desc">可以点击右上角「导入 .bat」收纳桌面脚本，或直接让我为你开发新功能加入库中。</div>
+        </div>
+      </section>
+
+      <!-- Live Log Drawer -->
+      <section class="log-drawer" id="log-drawer">
+        <div class="log-header" id="log-header">
+          <div class="log-header-left">
+            <span class="log-dot"></span>
+            <span class="log-title">实时运行日志</span>
+            <span class="log-badge" id="log-count">0</span>
+          </div>
+          <div class="log-header-actions">
+            <button class="mini-btn" id="btn-clear-logs">清空</button>
+            <button class="mini-btn" id="btn-collapse-logs">收起 ▾</button>
+          </div>
+        </div>
+        <div class="log-body" id="log-body">
+          <div class="log-placeholder">运行或切换任意功能后，实时输出将显示在这里...</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Import Modal -->
+  <div class="modal-backdrop hidden" id="import-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>导入脚本到功能库</h2>
+        <button class="modal-close" id="btn-close-import">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Quick Scan Desktop -->
+        <div class="desktop-scan-box">
+          <div class="desktop-scan-top">
+            <span class="field-label" style="margin:0;">快速扫描桌面脚本 (.bat / .cmd / .ps1)</span>
+            <button class="mini-btn" id="btn-scan-desktop">扫描桌面</button>
+          </div>
+          <div class="desktop-chips" id="desktop-chips">
+            <span class="hint-text">点击「扫描桌面」即可一键列出桌面现有脚本并导入</span>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="field-label">脚本文件（必填）</label>
+            <div class="file-picker-row">
+              <input id="imp-script-path" type="text" placeholder="选择 .bat / .cmd / .ps1 / .py 文件" readonly />
+              <button class="btn btn-secondary" id="btn-pick-script">浏览...</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">功能名称</label>
+            <input id="imp-name" type="text" placeholder="例如：一键清理缓存" />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">分类</label>
+            <input id="imp-category" type="text" value="已导入" placeholder="例如：系统工具 / 网络工具" />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">交互类型</label>
+            <select id="imp-type">
+              <option value="action">一键运行型（点一下执行一次）</option>
+              <option value="toggle">开关型（开启脚本 + 关闭脚本）</option>
+              <option value="service">后台服务开关（开=运行，关=停止进程）</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">图标</label>
+            <select id="imp-icon">
+              <option value="terminal">终端脚本</option>
+              <option value="zap">快捷闪电</option>
+              <option value="shield">系统安全</option>
+              <option value="globe">网络工具</option>
+              <option value="trash">清理优化</option>
+              <option value="moon">外观主题</option>
+              <option value="cpu">后台服务</option>
+              <option value="folder">文件处理</option>
+            </select>
+          </div>
+
+          <div class="form-group full hidden" id="imp-off-group">
+            <label class="field-label">关闭脚本（开关型必填）</label>
+            <div class="file-picker-row">
+              <input id="imp-off-script-path" type="text" placeholder="选择关闭该功能时执行的脚本" readonly />
+              <button class="btn btn-secondary" id="btn-pick-off-script">浏览...</button>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label class="field-label">功能描述</label>
+            <input id="imp-desc" type="text" placeholder="简单描述这个脚本的作用" />
+          </div>
+
+          <div class="form-group full checkboxes-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="imp-admin" />
+              <span>需要管理员权限运行 (UAC)</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="imp-delete-orig" />
+              <span>导入成功后删除原文件（清理桌面）</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btn-cancel-import">取消</button>
+        <button class="btn btn-primary" id="btn-confirm-import">确认导入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

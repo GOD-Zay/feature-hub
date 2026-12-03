@@ -1,0 +1,28 @@
+{
+  "id": "ping_test",
+  "name": "网络连通性测试",
+  "description": "快速 Ping 指定域名或 IP 检测延迟与丢包情况，点击齿轮图标可自定义目标地址和次数。",
+  "category": "网络工具",
+  "icon": "zap",
+  "type": "action",
+  "admin": false,
+  "order": 50,
+  "scripts": {
+    "run": "run.bat"
+  },
+  "params": [
+    {
+      "key": "TARGET_HOST",
+      "label": "目标地址 (IP 或域名)",
+      "type": "text",
+      "default": "223.5.5.5",
+      "placeholder": "例如 223.5.5.5 或 www.baidu.com"
+    },
+    {
+      "key": "PING_COUNT",
+      "label": "测试次数",
+      "type": "number",
+      "default": "4"
+    }
+  ]
+}

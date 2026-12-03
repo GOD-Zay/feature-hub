@@ -1,0 +1,15 @@
+{
+  "id": "dark_mode_toggle",
+  "name": "Windows 深色模式",
+  "description": "一键切换 Windows 应用的深色 / 浅色外观主题，自动检测当前系统状态。",
+  "category": "系统美化",
+  "icon": "moon",
+  "type": "toggle",
+  "admin": false,
+  "order": 10,
+  "scripts": {
+    "on": "on.bat",
+    "off": "off.bat",
+    "status": "status.bat"
+  }
+}
